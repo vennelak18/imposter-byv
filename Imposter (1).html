@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Imposter</title>
+<style>
+:root{--bg:#090909;--sf:#151515;--tx:#fff;--mu:#929292;--ac:#a52632;--cd:#8e202b;--bd:#292929;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font-family:"Helvetica Neue",Inter,system-ui,sans-serif;overflow-x:hidden}
+body{background-image:radial-gradient(1px 1px at 20px 30px,#262626,transparent),radial-gradient(1px 1px at 90px 80px,#2c2c2c,transparent),radial-gradient(1.5px 1.5px at 150px 20px,#222,transparent),radial-gradient(1px 1px at 60px 150px,#282828,transparent),radial-gradient(1px 1px at 170px 130px,#2a2a2a,transparent);background-size:200px 200px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 40px 60px,#555,transparent),radial-gradient(1.5px 1.5px at 130px 170px,#4a4a4a,transparent);background-size:260px 260px;animation:tw 5s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.15}to{opacity:.8}}
+#app{max-width:430px;margin:0 auto;position:relative}
+.scr{min-height:100dvh;display:flex;flex-direction:column;padding:20px 20px 24px;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:34px;letter-spacing:.35em;margin:0;font-weight:300;text-align:center}
+h2{font-size:24px;margin:8px 0 6px;font-weight:500}
+p{color:var(--mu);line-height:1.5;margin:0 0 12px;font-size:15px}
+.c{text-align:center}.mt{margin-top:auto}
+.bar{margin-top:auto;padding-top:20px;display:flex;flex-direction:column;gap:10px}
+button{font:inherit;color:var(--tx);cursor:pointer;border:1px solid var(--bd);background:var(--sf);border-radius:16px;padding:16px;min-height:54px;transition:transform .15s,opacity .15s}
+button:active{transform:scale(.97)}
+button.pr{background:var(--ac);border-color:var(--ac);letter-spacing:.15em;font-weight:600}
+button:disabled{opacity:.4}
+input{width:100%;font:inherit;color:var(--tx);background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:15px;min-height:54px;outline:none}
+input:focus{border-color:var(--ac)}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:18px;text-align:left;margin-bottom:12px}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.row button{min-height:54px;padding:0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chip{padding:10px 14px;min-height:44px;border-radius:999px;font-size:14px;color:var(--mu)}
+.chip.on{color:var(--tx);border-color:var(--ac);background:#2a1014}
+.seg{display:flex;gap:6px;margin-bottom:10px}.seg button{flex:1;padding:10px 4px;min-height:46px;font-size:14px;color:var(--mu);border-radius:12px}
+.seg button.on{color:var(--tx);border-color:var(--ac);background:#2a1014}
+.lb{font-size:12px;letter-spacing:.15em;color:var(--mu);margin:16px 0 8px;text-transform:uppercase}
+.top{display:flex;justify-content:space-between;margin-bottom:6px}.top button{min-height:40px;padding:8px 14px;font-size:13px;color:var(--mu);border-radius:12px}
+.big{background:var(--cd);border:1px solid #b5333f;border-radius:26px;flex:1;max-height:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;margin:10px 0;width:100%;box-shadow:inset 0 0 0 6px #8e202b,inset 0 0 0 7px #ffffff22}
+.big .w{font-size:40px;font-weight:600;word-break:break-word}
+.big small{letter-spacing:.2em;font-size:13px;opacity:.85;margin-top:12px}
+.flip{animation:fl .6s ease}
+@keyframes fl{from{transform:rotateY(90deg);opacity:0}to{transform:none;opacity:1}}
+.tm{font-size:64px;font-weight:200;text-align:center;margin:20px 0}
+.dis{opacity:.45;pointer-events:none}
+.tag{font-size:11px;letter-spacing:.1em;border:1px solid var(--bd);border-radius:8px;padding:3px 8px;color:var(--mu)}
+.v{display:flex;justify-content:space-between;align-items:center}
+.sel{border-color:var(--ac)!important;background:#2a1014!important}
+.modal{position:fixed;inset:0;background:#000c;display:flex;align-items:center;justify-content:center;padding:24px;z-index:9}
+.modal>div{background:var(--sf);border:1px solid var(--bd);border-radius:20px;padding:22px;max-width:360px;width:100%}
+</style></head><body><div id="app"></div>
+<script>
+const D={Relationships:"Lover|Pet|m,Best friend|Sibling|m,Boss|Teacher|m,Neighbor|Roommate|e,Wedding|Birthday|m,Ex|Rival|h,Crush|Celebrity|h,Parent|Mentor|m",
+Animals:"Cat|Tiger|e,Dolphin|Shark|m,Owl|Bat|m,Frog|Toad|h,Horse|Donkey|e,Eagle|Hawk|e,Penguin|Seal|h,Wolf|Dog|m",
+"Food & Drinks":"Coffee|Tea|e,Pizza|Burger|m,Sushi|Salad|h,Ice cream|Yogurt|m,Chocolate|Caramel|m,Soup|Stew|e,Wine|Juice|h,Bread|Cake|m",
+"Everyday Objects":"Pen|Pencil|e,Mirror|Window|m,Umbrella|Raincoat|m,Key|Lock|m,Candle|Lamp|m,Backpack|Suitcase|e,Clock|Calendar|h,Towel|Blanket|m",
+"Movies & Entertainment":"Movie|Theatre play|m,Concert|Festival|e,Comedy|Horror|m,Actor|Singer|e,Netflix|YouTube|m,Cartoon|Anime|e,Popcorn|Candy|h,Podcast|Radio|m",
+Professions:"Doctor|Nurse|e,Chef|Waiter|m,Pilot|Astronaut|m,Judge|Referee|h,Painter|Photographer|m,Teacher|Coach|m,Detective|Journalist|h,Farmer|Gardener|e",
+Places:"Beach|Pool|e,Library|Bookstore|m,Airport|Train station|e,Hospital|Pharmacy|m,Museum|Zoo|h,Castle|Palace|e,Cave|Basement|h,Café|Restaurant|e",
+Technology:"Laptop|Server|m,Phone|Tablet|e,WiFi|Bluetooth|m,Robot|Drone|m,Email|Text message|e,Camera|Scanner|h,Password|Fingerprint|h,Game console|Arcade|m",
+Nature:"Moon|Sun|m,River|Ocean|e,Volcano|Earthquake|h,Rain|Snow|e,Forest|Jungle|e,Rainbow|Lightning|h,Island|Peninsula|h,Star|Planet|m",
+Sports:"Football|Rugby|e,Tennis|Badminton|e,Swimming|Surfing|m,Chess|Poker|h,Boxing|Wrestling|m,Yoga|Gym|m,Golf|Cricket|h,Skiing|Skating|m"};
+const CATS=Object.keys(D),DF={any:'Any',e:'Easy',m:'Medium',h:'Hard'};
+const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S={v:'welcome',name:'',pl:[],imp:1,cats:new Set(),diff:'any',timer:60,snd:true,used:new Set(),sc:{},H:[],cw:[]},G=null,T=null,AC=null;
+try{S.name=localStorage.getItem('imp_name')||'';const sv=JSON.parse(localStorage.getItem('imp_set')||'null');if(sv){S.cats=new Set(sv.c);S.diff=sv.d;S.timer=sv.t}S.cw=JSON.parse(localStorage.getItem('imp_cw')||'[]')}catch(x){}
+function save(){try{localStorage.setItem('imp_cw',JSON.stringify(S.cw));localStorage.setItem('imp_name',S.name);localStorage.setItem('imp_set',JSON.stringify({c:[...S.cats],d:S.diff,t:S.timer}))}catch(x){}}
+function hap(n=15){try{navigator.vibrate&&navigator.vibrate(n)}catch(x){}}
+function snd(f=440){if(!S.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.12)}catch(x){}}
+const go=v=>{S.v=v;hap();snd(520);R()};
+function R(){clearInterval(T);document.getElementById('app').innerHTML=V[S.v]();if(S.v==='discuss')tick(true);window.scrollTo(0,0)}
+function ask(msg,fn){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div><h2>Are you sure?</h2><p>${msg}</p><div class="bar" style="padding-top:6px"><button class="pr" id="y">YES</button><button id="n">CANCEL</button></div></div>`;document.body.appendChild(m);m.querySelector('#n').onclick=()=>m.remove();m.querySelector('#y').onclick=()=>{m.remove();fn()}}
+const hdr=(home)=>`<div class="top"><span>${home?`<button onclick="ask('This ends the current game.',()=>{G=null;S.sc={};S.H=[];go('mode')})">✕ Quit</button>`:''}</span><button onclick="S.snd=!S.snd;R()">Sound ${S.snd?'on':'off'}</button></div>`;
+const seg=(o,cur,fn)=>`<div class="seg">${o.map(([k,l])=>`<button class="${k===cur?'on':''}" onclick="${fn}(${typeof k==='string'?`'${k}'`:k})">${l}</button>`).join('')}</div>`;
+const maxImp=n=>n<=5?1:n<=8?2:3;
+
+function pick(){
+ const cu=S.cats.has('★ Custom'),cs=S.cats.size?[...S.cats].filter(c=>c!=='★ Custom'):CATS;let pool=[];
+ cs.forEach(c=>D[c].split(',').forEach(s=>{const[a,b,d]=s.split('|');if(S.diff==='any'||S.diff===d)pool.push({a,b,c})}));
+ if(cu||!S.cats.size)S.cw.forEach(p=>pool.push({a:p[0],b:p[1],c:'c'}));let f=pool.filter(p=>!S.used.has(p.a+p.b));if(!f.length){pool.forEach(p=>S.used.delete(p.a+p.b));f=pool}
+ const p=f[Math.random()*f.length|0];S.used.add(p.a+p.b);
+ return Math.random()<.5?{m:p.a,i:p.b}:{m:p.b,i:p.a};
+}
+function newRound(){
+ const n=S.pl.length,w=pick(),idx=[...Array(n).keys()].sort(()=>Math.random()-.5);
+ G={w,imps:new Set(idx.slice(0,Math.min(S.imp,maxImp(n)))),alive:[...Array(n).keys()],i:0,shown:false,vi:0,votes:{},cands:[...Array(n).keys()],sel:null,last:null,over:null};
+ S.v='pass';R()
+}
+function begin(){
+ const names=S.pl.map(s=>s.trim());
+ if(names.some(x=>!x)||new Set(names.map(x=>x.toLowerCase())).size<names.length){return toast('Every player needs a unique name.')}
+ if(S.cats.size===1&&S.cats.has('★ Custom')&&!S.cw.length)return toast('Add a custom word pair first.');
+ S.pl=names;S.imp=Math.min(S.imp,maxImp(names.length));names.forEach(x=>S.sc[x]=S.sc[x]||0);save();hap();snd(300);newRound()
+}
+function toast(m){const t=document.createElement('div');t.className='modal';t.innerHTML=`<div><p style="color:#fff;margin:0 0 14px">${m}</p><button style="width:100%">OK</button></div>`;document.body.appendChild(t);t.querySelector('button').onclick=()=>t.remove()}
+function tick(init){
+ if(init){G.t=S.timer}
+ const el=()=>document.getElementById('tm');if(!S.timer){return}
+ const draw=()=>{const x=el();if(x)x.textContent=G.t>0?`${Math.floor(G.t/60)}:${String(G.t%60).padStart(2,'0')}`:"Time’s up"};draw();
+ T=setInterval(()=>{if(G.t>0){G.t--;draw();if(G.t===0){snd(220);hap([200,100,200]);clearInterval(T)}}},1000)
+}
+function tally(){
+ const cnt={};G.cands.forEach(c=>cnt[c]=0);Object.values(G.votes).forEach(c=>cnt[c]++);
+ const mx=Math.max(...Object.values(cnt));return{cnt,tied:G.cands.filter(c=>cnt[c]===mx)}
+}
+function finishElim(x){
+ G.alive=G.alive.filter(a=>a!==x);G.last=x;
+ const im=G.alive.filter(a=>G.imps.has(a)).length,no=G.alive.length-im;
+ if(im===0)G.over='crew';else if(im>=no)G.over='imp';
+ if(G.over){S.pl.forEach((p,i)=>{if(G.over==='crew'&&!G.imps.has(i))S.sc[p]++;if(G.over==='imp'&&G.imps.has(i))S.sc[p]+=2});S.H.push({m:G.w.m,i:G.w.i,w:G.over,im:[...G.imps].map(i=>S.pl[i]).join(', ')})}
+ go('result')
+}
+const A={
+ name(){const v=document.getElementById('nm').value.trim();if(!v)return toast('Please enter your name.');S.name=v;S.pl=[v,'Player 2','Player 3'];save();go('mode')},
+ cat(c){S.cats.has(c)?S.cats.delete(c):S.cats.add(c);R()},
+ cw(){const a=document.getElementById('cwa').value.trim(),b=document.getElementById('cwb').value.trim();if(!a||!b)return toast('Enter both words.');if(a.toLowerCase()===b.toLowerCase())return toast('The two words must be different.');S.cw.push([a,b]);save();R()},
+ dcw(i){S.cw.splice(i,1);save();R()},
+ add(){if(S.pl.length<12){S.pl.push('Player '+(S.pl.length+1));R()}},
+ del(i){if(S.pl.length>3){S.pl.splice(i,1);S.imp=Math.min(S.imp,maxImp(S.pl.length));R()}}
+};
+const V={
+welcome:()=>`<div class="scr">${hdr()}<div class="mt c"><svg width="84" height="84" viewBox="0 0 84 84" fill="none" stroke="#fff" stroke-width="2"><path d="M6 42C18 22 30 14 42 14s24 8 36 28C66 62 54 70 42 70S18 62 6 42Z"/><circle cx="42" cy="42" r="13" fill="#a52632" stroke="none"/><circle cx="42" cy="42" r="5" fill="#090909" stroke="none"/></svg><h1 style="margin-top:22px">IMPOSTER</h1><p style="margin-top:12px">Trust no one. Question everything.</p></div>
+ <div class="bar mt"><input id="nm" placeholder="Enter your name" maxlength="16" value="${e(S.name)}" autocomplete="off"><button class="pr" onclick="A.name()">ENTER GAME</button></div></div>`,
+mode:()=>`<div class="scr">${hdr()}<h2>Welcome, ${e(S.name)}</h2><p>Choose how you want to play.</p>
+ <button class="card" style="width:100%" onclick="${S.pl.length?'':`S.pl=[S.name,'Player 2','Player 3'];`}go('setup')"><b style="font-size:18px">Pass &amp; Play</b><p style="margin:6px 0 0">Everyone shares this phone. Each player privately views their secret word. Works offline.</p></button>
+ <div class="card dis"><div class="v"><b style="font-size:18px">Online Play</b><span class="tag">COMING SOON</span></div><p style="margin:6px 0 0">Private rooms with codes, each player on their own device.</p></div>
+ <div class="bar"><button onclick="go('welcome')">Change name</button></div></div>`,
+setup:()=>{const n=S.pl.length,mi=maxImp(n);return `<div class="scr">${hdr()}<h2>Game setup</h2><p>${n} players · ${Math.min(S.imp,mi)} imposter${S.imp>1?'s':''}</p>
+ <div class="lb">Players (3–12)</div>${S.pl.map((p,i)=>`<div class="row"><input value="${e(p)}" maxlength="16" oninput="S.pl[${i}]=this.value"><button ${n<=3?'disabled':''} onclick="A.del(${i})">✕</button></div>`).join('')}
+ <button onclick="A.add()" ${n>=12?'disabled':''}>+ Add player</button>
+ <div class="lb">Imposters</div>${seg([1,2,3].map(k=>[k,k+(k>mi?' ✕':'')]).filter(([k])=>k<=mi),Math.min(S.imp,mi),'setImp')}
+ <div class="lb">Categories <span style="float:right;text-transform:none;letter-spacing:0">${S.cats.size?S.cats.size+' selected':'Random mix'}</span></div>
+ <div class="chips">${CATS.map(c=>`<button class="chip ${S.cats.has(c)?'on':''}" onclick="A.cat('${c.replace(/'/g,"\\'")}')">${e(c)}</button>`).join('')}<button class="chip ${S.cats.has('★ Custom')?'on':''}" onclick="A.cat('★ Custom')">★ Custom (${S.cw.length})</button></div>
+ <div class="seg"><button onclick="S.cats=new Set(CATS);R()">Select all</button><button onclick="S.cats=new Set();R()">Random / none</button></div>
+ <div class="lb">Custom word pairs</div><p style="font-size:13px">Add your own pair. Custom pairs are included in random mode; tick ★ Custom above to mix them with chosen categories, or use them alone.</p><div class="row"><input id="cwa" placeholder="Main word" maxlength="20"><input id="cwb" placeholder="Imposter word" maxlength="20"><button onclick="A.cw()">+</button></div>${S.cw.map((p,i)=>`<div class="row"><div class="card v" style="flex:1;margin:0;padding:12px"><span>${e(p[0])} / ${e(p[1])}</span></div><button onclick="A.dcw(${i})">✕</button></div>`).join('')}
+ <div class="lb">Difficulty</div>${seg(Object.entries(DF),S.diff,'setD')}
+ <div class="lb">Discussion timer</div>${seg([[30,'30s'],[60,'60s'],[90,'90s'],[120,'120s'],[0,'Off']],S.timer,'setT')}
+ <div class="bar"><button class="pr" onclick="begin()">START GAME</button><button onclick="go('mode')">Back</button></div></div>`},
+pass:()=>{const p=S.pl[G.i];return `<div class="scr">${hdr(1)}<div class="mt c"><h2>${G.i?'Pass the phone to':'Everyone ready?'}</h2><h1 style="letter-spacing:.05em;font-size:38px;margin:14px 0">${G.i?e(p):'Pass the phone to the next player.'}</h1><p>${G.i?'Only look when it’s your turn.':`First up: ${e(p)}`}</p></div><div class="bar"><button class="pr" onclick="G.shown=false;go('card')">I’M ${e(p).toUpperCase()}</button></div></div>`},
+card:()=>{const p=S.pl[G.i],last=G.i===S.pl.length-1,w=G.imps.has(G.i)?G.w.i:G.w.m;
+ return `<div class="scr">${hdr(1)}<div class="c"><p>Player ${G.i+1} of ${S.pl.length}</p></div>
+ ${G.shown?`<div class="big flip"><small>${e(p).toUpperCase()}</small><div class="w" style="margin-top:14px">${e(w)}</div><small style="text-transform:none;letter-spacing:0;margin-top:22px;max-width:220px">Remember your word. Don’t let anyone else see it.</small></div><div class="bar"><button class="pr" onclick="nextP()">${last?'START DISCUSSION':'NEXT PLAYER'}</button></div>`
+ :`<button class="big" onclick="G.shown=true;hap(30);snd(600);R()"><small style="font-size:20px;margin:0 0 10px">PLAYER ${G.i+1}</small><b style="font-size:26px">${e(p)}</b><small style="margin-top:28px">TAP TO REVEAL YOUR WORD</small></button>`}</div>`},
+discuss:()=>`<div class="scr">${hdr(1)}<div class="c mt"><h2>THE DISCUSSION BEGINS</h2><p>${G.alive.length<S.pl.length?`${e(S.pl[G.last])} was eliminated. Keep going.`:`${e(S.pl[G.alive[Math.random()*G.alive.length|0]])} speaks first.`}</p></div>
+ ${S.timer?'<div class="tm" id="tm"></div>':'<div style="height:30px"></div>'}
+ <div class="card"><p style="color:#fff;margin:0">Each player gives a short clue. Never say the word. Listen for clues that don’t match. Imposters, blend in.</p></div>
+ <div class="bar"><button class="pr" onclick="G.vi=0;G.votes={};G.cands=[...G.alive];go('vpass')">START VOTING</button>${G.alive.length===S.pl.length?`<button onclick="ask('Skip this round and draw new words?',newRound)">Skip round</button>`:''}</div></div>`,
+vpass:()=>{const p=S.pl[G.alive[G.vi]];return `<div class="scr">${hdr(1)}<div class="mt c"><p>${G.cands.length<G.alive.length?'REVOTE · ':''}Vote ${G.vi+1} of ${G.alive.length}</p><h2>Pass the phone to</h2><h1 style="letter-spacing:.05em;font-size:38px;margin:14px 0">${e(p)}</h1></div><div class="bar"><button class="pr" onclick="G.sel=null;go('vote')">I’M ${e(p).toUpperCase()}</button></div></div>`},
+vote:()=>{const me=G.alive[G.vi];return `<div class="scr">${hdr(1)}<h2>Who is the imposter?</h2><p>${e(S.pl[me])}, choose someone to vote for. Votes stay hidden until everyone has voted.</p>
+ ${G.cands.filter(c=>c!==me).map(c=>`<button class="card ${G.sel===c?'sel':''}" style="width:100%;font-size:18px" onclick="G.sel=${c};hap(10);R()">${e(S.pl[c])}</button>`).join('')}
+ <div class="bar"><button class="pr" ${G.sel===null?'disabled':''} onclick="castV()">CONFIRM VOTE</button></div></div>`},
+tally:()=>{const{cnt,tied}=tally();return `<div class="scr">${hdr(1)}<h2>Votes are in</h2><p>${tied.length>1?'It’s a tie — the tied players go to a revote.':'The group has decided.'}</p>
+ ${G.cands.slice().sort((a,b)=>cnt[b]-cnt[a]).map(c=>`<div class="card v ${tied.includes(c)?'sel':''}"><span>${e(S.pl[c])}</span><b>${cnt[c]}</b></div>`).join('')}
+ <div class="bar">${tied.length>1?`<button class="pr" onclick="G.cands=tied_();G.vi=0;G.votes={};go('vpass')">REVOTE</button>`:`<button class="pr" onclick="finishElim(${tied[0]})">REVEAL</button>`}</div></div>`},
+result:()=>{const x=G.last,im=G.imps.has(x),o=G.over;
+ return `<div class="scr">${hdr(1)}<div class="c" style="margin-top:20px"><p>ELIMINATED</p><h1 style="letter-spacing:.05em;font-size:36px">${e(S.pl[x])}</h1>
+ <h2 style="color:${im?'#fff':'var(--mu)'};animation:in 1.2s .5s both">${im?'was an IMPOSTER':'was NOT an imposter'}</h2></div>
+ ${o?`<div class="card" style="animation:in 1s 1s both"><div class="lb" style="margin-top:0">${o==='crew'?'The crew wins':'The imposters win'}</div>
+ <p style="margin:0 0 6px">Normal word: <b style="color:#fff">${e(G.w.m)}</b></p><p style="margin:0 0 6px">Imposter word: <b style="color:var(--ac)">${e(G.w.i)}</b></p><p style="margin:0">Imposters: <b style="color:#fff">${[...G.imps].map(i=>e(S.pl[i])).join(', ')}</b></p></div>
+ <div class="lb">Scoreboard</div>${Object.entries(S.sc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="v" style="padding:4px 2px;color:var(--mu)"><span>${e(k)}</span><b style="color:#fff">${v}</b></div>`).join('')}
+ <div class="lb">Round history</div>${S.H.slice().reverse().slice(0,5).map((h,i)=>`<p style="margin:0 0 4px;font-size:13px">#${S.H.length-i} ${e(h.m)} / ${e(h.i)} · ${h.w==='crew'?'crew':'imposters'} won</p>`).join('')}
+ <div class="bar"><button class="pr" onclick="newRound()">PLAY AGAIN</button><button onclick="ask('Start a new game with different players and settings?',()=>{S.sc={};S.H=[];go('setup')})">NEW GAME</button><button onclick="ask('Return home? Scores will be reset.',()=>{S.sc={};S.H=[];go('mode')})">BACK TO HOME</button></div>`
+ :`<div class="card" style="margin-top:20px"><p style="margin:0;color:#fff">${im?'':'An innocent player was voted out. '}${G.alive.filter(a=>G.imps.has(a)).length} imposter${G.alive.filter(a=>G.imps.has(a)).length>1?'s remain':' remains'} among ${G.alive.length} players.</p></div><div class="bar"><button class="pr" onclick="go('discuss')">CONTINUE</button></div>`}</div>`}
+};
+function setImp(k){S.imp=k;R()}function setD(k){S.diff=k;R()}function setT(k){S.timer=k;R()}
+function tied_(){return tally().tied}
+function nextP(){hap();if(G.i>=S.pl.length-1){G.last=null;go('discuss')}else{G.i++;G.shown=false;S.v='pass';R()}}
+function castV(){const me=G.alive[G.vi];G.votes[me]=G.sel;G.sel=null;hap(20);G.vi++;if(G.vi>=G.alive.length)go('tally');else{S.v='vpass';R()}}
+R();
+</script></body></html>
